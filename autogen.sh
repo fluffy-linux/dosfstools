@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 # Install config.rpath which is needed for AM_ICONV macro
 for dir in "$GETTEXT_DIR" /usr/share/gettext /usr/local/share/gettext; do
