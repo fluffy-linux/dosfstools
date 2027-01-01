@@ -31,7 +31,6 @@
 #endif
 
 #if HAVE_DECL_GETMNTENT
-#include <paths.h>
 #include <mntent.h>
 #endif
 
@@ -324,7 +323,8 @@ int is_device_mounted(const char *path)
     FILE *f;
     struct mntent *mnt;
 
-    if ((f = setmntent(_PATH_MOUNTED, "r")) == NULL)
+    /* the kernel's own list: Fluffy has no /etc/mtab */
+    if ((f = setmntent("/proc/mounts", "r")) == NULL)
 	return 0;
     while ((mnt = getmntent(f)) != NULL)
 	if (strcmp(path, mnt->mnt_fsname) == 0)
